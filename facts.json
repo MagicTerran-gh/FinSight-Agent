@@ -1,0 +1,1104 @@
+{
+  "AAPL": {
+    "2019": {
+      "revenue": 260174000000,
+      "income": 55256000000,
+      "gross": 98392000000,
+      "cost": 161782000000,
+      "rd": 16217000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2018-09-30",
+      "end": "2019-09-28",
+      "filed": "2019-10-31",
+      "accession": "0000320193-19-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000119/0000320193-19-000119-index.htm"
+    },
+    "2020": {
+      "revenue": 274515000000,
+      "income": 57411000000,
+      "gross": 104956000000,
+      "cost": 169559000000,
+      "rd": 18752000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-09-29",
+      "end": "2020-09-26",
+      "filed": "2020-10-30",
+      "accession": "0000320193-20-000096",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/0000320193-20-000096-index.htm"
+    },
+    "2021": {
+      "revenue": 365817000000,
+      "income": 94680000000,
+      "gross": 152836000000,
+      "cost": 212981000000,
+      "rd": 21914000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-09-27",
+      "end": "2021-09-25",
+      "filed": "2021-10-29",
+      "accession": "0000320193-21-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000105/0000320193-21-000105-index.htm"
+    },
+    "2022": {
+      "revenue": 394328000000,
+      "income": 99803000000,
+      "gross": 170782000000,
+      "cost": 223546000000,
+      "rd": 26251000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-09-26",
+      "end": "2022-09-24",
+      "filed": "2022-10-28",
+      "accession": "0000320193-22-000108",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/0000320193-22-000108-index.htm"
+    },
+    "2023": {
+      "revenue": 383285000000,
+      "income": 96995000000,
+      "gross": 169148000000,
+      "cost": 214137000000,
+      "rd": 29915000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-09-25",
+      "end": "2023-09-30",
+      "filed": "2023-11-03",
+      "accession": "0000320193-23-000106",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+    },
+    "2024": {
+      "revenue": 391035000000,
+      "income": 93736000000,
+      "gross": 180683000000,
+      "cost": 210352000000,
+      "rd": 31370000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-10-01",
+      "end": "2024-09-28",
+      "filed": "2024-11-01",
+      "accession": "0000320193-24-000123",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm"
+    },
+    "2025": {
+      "revenue": 416161000000,
+      "income": 112010000000,
+      "gross": 195201000000,
+      "cost": 220960000000,
+      "rd": 34550000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "filed": "2025-10-31",
+      "accession": "0000320193-25-000079",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.htm"
+    },
+    "2026": {
+      "revenue": 478834000000,
+      "income": 132175000000,
+      "gross": 233602000000,
+      "cost": 245232000000,
+      "rd": 45765000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-09-28",
+      "end": "2026-09-26",
+      "filed": "2026-11-03",
+      "accession": "0000320193-26-000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+    }
+  },
+  "MSFT": {
+    "2019": {
+      "revenue": 125843000000,
+      "income": 39240000000,
+      "gross": 82933000000,
+      "cost": 42910000000,
+      "rd": 16876000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2018-07-01",
+      "end": "2019-06-30",
+      "filed": "2019-08-01",
+      "accession": "0001564590-19-027952",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/0001564590-19-027952-index.htm"
+    },
+    "2020": {
+      "revenue": 143015000000,
+      "income": 44281000000,
+      "gross": 96937000000,
+      "cost": 46078000000,
+      "rd": 19269000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-07-01",
+      "end": "2020-06-30",
+      "filed": "2020-07-30",
+      "accession": "0001564590-20-034944",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/0001564590-20-034944-index.htm"
+    },
+    "2021": {
+      "revenue": 168088000000,
+      "income": 61271000000,
+      "gross": 115856000000,
+      "cost": 52232000000,
+      "rd": 20716000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-07-01",
+      "end": "2021-06-30",
+      "filed": "2021-07-29",
+      "accession": "0001564590-21-039151",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/0001564590-21-039151-index.htm"
+    },
+    "2022": {
+      "revenue": 198270000000,
+      "income": 72738000000,
+      "gross": 135620000000,
+      "cost": 62650000000,
+      "rd": 24512000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "filed": "2022-07-28",
+      "accession": "0001564590-22-026876",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/0001564590-22-026876-index.htm"
+    },
+    "2023": {
+      "revenue": 211915000000,
+      "income": 72361000000,
+      "gross": 146052000000,
+      "cost": 65863000000,
+      "rd": 27195000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "filed": "2023-07-27",
+      "accession": "0000950170-23-035122",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+    },
+    "2024": {
+      "revenue": 245122000000,
+      "income": 88136000000,
+      "gross": 171008000000,
+      "cost": 74114000000,
+      "rd": 29510000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "filed": "2024-07-30",
+      "accession": "0000950170-24-087843",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+    },
+    "2025": {
+      "revenue": 281724000000,
+      "income": 101832000000,
+      "gross": 193893000000,
+      "cost": 87831000000,
+      "rd": 32488000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "filed": "2025-07-30",
+      "accession": "0000950170-25-100235",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+    },
+    "2026": {
+      "revenue": 331839000000,
+      "income": 133749000000,
+      "gross": 225465000000,
+      "cost": 106374000000,
+      "rd": 35562000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "filed": "2026-07-29",
+      "accession": "0001193125-26-323660",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+    }
+  },
+  "NVDA": {
+    "2019": {
+      "revenue": 11716000000,
+      "income": 4141000000,
+      "gross": 7171000000,
+      "cost": 4545000000,
+      "rd": 2376000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2018-01-29",
+      "end": "2019-01-27",
+      "filed": "2019-02-21",
+      "accession": "0001045810-19-000023",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581019000023/0001045810-19-000023-index.htm"
+    },
+    "2020": {
+      "revenue": 10918000000,
+      "income": 2796000000,
+      "gross": 6768000000,
+      "cost": 4150000000,
+      "rd": 2829000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-01-28",
+      "end": "2020-01-26",
+      "filed": "2020-02-20",
+      "accession": "0001045810-20-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581020000010/0001045810-20-000010-index.htm"
+    },
+    "2021": {
+      "revenue": 16675000000,
+      "income": 4332000000,
+      "gross": 10396000000,
+      "cost": 6279000000,
+      "rd": 3924000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-01-27",
+      "end": "2021-01-31",
+      "filed": "2021-02-26",
+      "accession": "0001045810-21-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/0001045810-21-000010-index.htm"
+    },
+    "2022": {
+      "revenue": 26914000000,
+      "income": 9752000000,
+      "gross": 17475000000,
+      "cost": 9439000000,
+      "rd": 5268000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-02-01",
+      "end": "2022-01-30",
+      "filed": "2022-03-18",
+      "accession": "0001045810-22-000036",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/0001045810-22-000036-index.htm"
+    },
+    "2023": {
+      "revenue": 26974000000,
+      "income": 4368000000,
+      "gross": 15356000000,
+      "cost": 11618000000,
+      "rd": 7339000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-01-31",
+      "end": "2023-01-29",
+      "filed": "2023-02-24",
+      "accession": "0001045810-23-000017",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/0001045810-23-000017-index.htm"
+    },
+    "2024": {
+      "revenue": 60922000000,
+      "income": 29760000000,
+      "gross": 44301000000,
+      "cost": 16621000000,
+      "rd": 8675000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-01-30",
+      "end": "2024-01-28",
+      "filed": "2024-02-21",
+      "accession": "0001045810-24-000029",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.htm"
+    },
+    "2025": {
+      "revenue": 130497000000,
+      "income": 72880000000,
+      "gross": 97858000000,
+      "cost": 32639000000,
+      "rd": 12914000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-01-29",
+      "end": "2025-01-26",
+      "filed": "2025-02-26",
+      "accession": "0001045810-25-000023",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.htm"
+    },
+    "2026": {
+      "revenue": 215938000000,
+      "income": 120067000000,
+      "gross": 153463000000,
+      "cost": 62475000000,
+      "rd": 18497000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-01-27",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "accession": "0001045810-26-000021",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
+    }
+  },
+  "AMD": {
+    "2019": {
+      "revenue": 6731000000,
+      "income": 341000000,
+      "gross": 2868000000,
+      "cost": 3863000000,
+      "rd": 1547000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2018-12-30",
+      "end": "2019-12-28",
+      "filed": "2020-02-04",
+      "accession": "0000002488-20-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248820000008/0000002488-20-000008-index.htm"
+    },
+    "2020": {
+      "revenue": 9763000000,
+      "income": 2490000000,
+      "gross": 4347000000,
+      "cost": 5416000000,
+      "rd": 1983000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-12-29",
+      "end": "2020-12-26",
+      "filed": "2021-01-29",
+      "accession": "0001628280-21-001185",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000162828021001185/0001628280-21-001185-index.htm"
+    },
+    "2021": {
+      "revenue": 16434000000,
+      "income": 3162000000,
+      "gross": 7929000000,
+      "cost": 8505000000,
+      "rd": 2845000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-12-27",
+      "end": "2021-12-25",
+      "filed": "2022-02-03",
+      "accession": "0000002488-22-000016",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248822000016/0000002488-22-000016-index.htm"
+    },
+    "2022": {
+      "revenue": 23601000000,
+      "income": 1320000000,
+      "gross": 10603000000,
+      "cost": 12998000000,
+      "rd": 5005000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-12-26",
+      "end": "2022-12-31",
+      "filed": "2023-02-27",
+      "accession": "0000002488-23-000047",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000047/0000002488-23-000047-index.htm"
+    },
+    "2023": {
+      "revenue": 22680000000,
+      "income": 854000000,
+      "gross": 10460000000,
+      "cost": 12220000000,
+      "rd": 5872000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-01-01",
+      "end": "2023-12-30",
+      "filed": "2024-01-31",
+      "accession": "0000002488-24-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/0000002488-24-000012-index.htm"
+    },
+    "2024": {
+      "revenue": 25785000000,
+      "income": 1641000000,
+      "gross": 12725000000,
+      "cost": 13060000000,
+      "rd": 6456000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-12-31",
+      "end": "2024-12-28",
+      "filed": "2025-02-05",
+      "accession": "0000002488-25-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/0000002488-25-000012-index.htm"
+    },
+    "2025": {
+      "revenue": 34639000000,
+      "income": 4335000000,
+      "gross": 17152000000,
+      "cost": 17487000000,
+      "rd": 8091000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfGoodsAndServicesSold",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-12-29",
+      "end": "2025-12-27",
+      "filed": "2026-02-04",
+      "accession": "0000002488-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/0000002488-26-000018-index.htm"
+    }
+  },
+  "TSLA": {
+    "2019": {
+      "revenue": 24578000000,
+      "income": -862000000,
+      "gross": 4069000000,
+      "cost": 20509000000,
+      "rd": 1343000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "filed": "2020-02-13",
+      "accession": "0001564590-20-004475",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459020004475/0001564590-20-004475-index.htm"
+    },
+    "2020": {
+      "revenue": 31536000000,
+      "income": 721000000,
+      "gross": 6630000000,
+      "cost": 24906000000,
+      "rd": 1491000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-01-01",
+      "end": "2020-12-31",
+      "filed": "2021-02-08",
+      "accession": "0001564590-21-004599",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/0001564590-21-004599-index.htm"
+    },
+    "2021": {
+      "revenue": 53823000000,
+      "income": 5519000000,
+      "gross": 13606000000,
+      "cost": 40217000000,
+      "rd": 2593000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "filed": "2022-02-07",
+      "accession": "0000950170-22-000796",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/0000950170-22-000796-index.htm"
+    },
+    "2022": {
+      "revenue": 81462000000,
+      "income": 12556000000,
+      "gross": 20853000000,
+      "cost": 60609000000,
+      "rd": 3075000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "filed": "2023-01-31",
+      "accession": "0000950170-23-001409",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017023001409/0000950170-23-001409-index.htm"
+    },
+    "2023": {
+      "revenue": 96773000000,
+      "income": 14997000000,
+      "gross": 17660000000,
+      "cost": 79113000000,
+      "rd": 3969000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "filed": "2024-01-29",
+      "accession": "0001628280-24-002390",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828024002390/0001628280-24-002390-index.htm"
+    },
+    "2024": {
+      "revenue": 97690000000,
+      "income": 7091000000,
+      "gross": 17450000000,
+      "cost": 80240000000,
+      "rd": 4540000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "filed": "2025-01-30",
+      "accession": "0001628280-25-003063",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/0001628280-25-003063-index.htm"
+    },
+    "2025": {
+      "revenue": 94827000000,
+      "income": 3794000000,
+      "gross": 17094000000,
+      "cost": 77733000000,
+      "rd": 6411000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "gross": "GrossProfit",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "filed": "2026-01-29",
+      "accession": "0001628280-26-003952",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/0001628280-26-003952-index.htm"
+    }
+  },
+  "GOOGL": {
+    "2019": {
+      "revenue": 161857000000,
+      "income": 34343000000,
+      "cost": 71896000000,
+      "rd": 26018000000,
+      "gross": 89961000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "filed": "2020-02-04",
+      "accession": "0001652044-20-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204420000008/0001652044-20-000008-index.htm"
+    },
+    "2020": {
+      "revenue": 182527000000,
+      "income": 40269000000,
+      "cost": 84732000000,
+      "rd": 27573000000,
+      "gross": 97795000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-01-01",
+      "end": "2020-12-31",
+      "filed": "2021-02-03",
+      "accession": "0001652044-21-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/0001652044-21-000010-index.htm"
+    },
+    "2021": {
+      "revenue": 257637000000,
+      "income": 76033000000,
+      "cost": 110939000000,
+      "rd": 31562000000,
+      "gross": 146698000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "filed": "2022-02-02",
+      "accession": "0001652044-22-000019",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/0001652044-22-000019-index.htm"
+    },
+    "2022": {
+      "revenue": 282836000000,
+      "income": 59972000000,
+      "cost": 126203000000,
+      "rd": 39500000000,
+      "gross": 156633000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "filed": "2023-02-03",
+      "accession": "0001652044-23-000016",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/0001652044-23-000016-index.htm"
+    },
+    "2023": {
+      "revenue": 307394000000,
+      "income": 73795000000,
+      "cost": 133332000000,
+      "rd": 45427000000,
+      "gross": 174062000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "filed": "2024-01-31",
+      "accession": "0001652044-24-000022",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+    },
+    "2024": {
+      "revenue": 350018000000,
+      "income": 100118000000,
+      "cost": 146306000000,
+      "rd": 49326000000,
+      "gross": 203712000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "filed": "2025-02-05",
+      "accession": "0001652044-25-000014",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+    },
+    "2025": {
+      "revenue": 402836000000,
+      "income": 132170000000,
+      "cost": 162535000000,
+      "rd": 61087000000,
+      "gross": 240301000000,
+      "tags": {
+        "revenue": "Revenues",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "filed": "2026-02-05",
+      "accession": "0001652044-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+    }
+  },
+  "META": {
+    "2019": {
+      "revenue": 70697000000,
+      "income": 18485000000,
+      "cost": 12770000000,
+      "rd": 13600000000,
+      "gross": 57927000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "filed": "2020-01-30",
+      "accession": "0001326801-20-000013",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000013/0001326801-20-000013-index.htm"
+    },
+    "2020": {
+      "revenue": 85965000000,
+      "income": 29146000000,
+      "cost": 16692000000,
+      "rd": 18447000000,
+      "gross": 69273000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2020-01-01",
+      "end": "2020-12-31",
+      "filed": "2021-01-28",
+      "accession": "0001326801-21-000014",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000014/0001326801-21-000014-index.htm"
+    },
+    "2021": {
+      "revenue": 117929000000,
+      "income": 39370000000,
+      "cost": 22649000000,
+      "rd": 24655000000,
+      "gross": 95280000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "filed": "2022-02-03",
+      "accession": "0001326801-22-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000018/0001326801-22-000018-index.htm"
+    },
+    "2022": {
+      "revenue": 116609000000,
+      "income": 23200000000,
+      "cost": 25249000000,
+      "rd": 35338000000,
+      "gross": 91360000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "filed": "2023-02-02",
+      "accession": "0001326801-23-000013",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.htm"
+    },
+    "2023": {
+      "revenue": 134902000000,
+      "income": 39098000000,
+      "cost": 25959000000,
+      "rd": 38483000000,
+      "gross": 108943000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "filed": "2024-02-02",
+      "accession": "0001326801-24-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/0001326801-24-000012-index.htm"
+    },
+    "2024": {
+      "revenue": 164501000000,
+      "income": 62360000000,
+      "cost": 30161000000,
+      "rd": 43873000000,
+      "gross": 134340000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/0001326801-25-000017-index.htm"
+    },
+    "2025": {
+      "revenue": 200966000000,
+      "income": 60458000000,
+      "cost": 36175000000,
+      "rd": 57372000000,
+      "gross": 164791000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfRevenue",
+        "rd": "ResearchAndDevelopmentExpense"
+      },
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "filed": "2026-01-29",
+      "accession": "0001628280-26-003942",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm"
+    }
+  },
+  "AMZN": {
+    "2019": {
+      "revenue": 280522000000,
+      "income": 11588000000,
+      "cost": 165536000000,
+      "gross": 114986000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "filed": "2020-01-31",
+      "accession": "0001018724-20-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/0001018724-20-000004-index.htm"
+    },
+    "2020": {
+      "revenue": 386064000000,
+      "income": 21331000000,
+      "cost": 233307000000,
+      "gross": 152757000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2020-01-01",
+      "end": "2020-12-31",
+      "filed": "2021-02-03",
+      "accession": "0001018724-21-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/0001018724-21-000004-index.htm"
+    },
+    "2021": {
+      "revenue": 469822000000,
+      "income": 33364000000,
+      "cost": 272344000000,
+      "gross": 197478000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "filed": "2022-02-04",
+      "accession": "0001018724-22-000005",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/0001018724-22-000005-index.htm"
+    },
+    "2022": {
+      "revenue": 513983000000,
+      "income": -2722000000,
+      "cost": 288831000000,
+      "gross": 225152000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "filed": "2023-02-03",
+      "accession": "0001018724-23-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/0001018724-23-000004-index.htm"
+    },
+    "2023": {
+      "revenue": 574785000000,
+      "income": 30425000000,
+      "cost": 304739000000,
+      "gross": 270046000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "filed": "2024-02-02",
+      "accession": "0001018724-24-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/0001018724-24-000008-index.htm"
+    },
+    "2024": {
+      "revenue": 637959000000,
+      "income": 59248000000,
+      "cost": 326288000000,
+      "gross": 311671000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "filed": "2025-02-07",
+      "accession": "0001018724-25-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/0001018724-25-000004-index.htm"
+    },
+    "2025": {
+      "revenue": 716924000000,
+      "income": 77670000000,
+      "cost": 356414000000,
+      "gross": 360510000000,
+      "tags": {
+        "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "income": "NetIncomeLoss",
+        "cost": "CostOfGoodsAndServicesSold"
+      },
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "accession": "0001018724-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+    }
+  }
+}

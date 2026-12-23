@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinSight · 财报研究台</title><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script></head>
+<body><header><nav><div class="brand"><svg viewBox="0 0 36 36" width="33" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#29d4ac"/><path d="M9 26V16m8 10V10m8 16V6" stroke="#072f31" stroke-width="4"/></svg>FinSight</div><span class="navtitle">财报研究台</span><button id="model">● 本地模式　⚙</button></nav></header>
+<main><div class="heading"><div><small>RESEARCH / 01</small><h1>企业财务对比</h1><p>SEC EDGAR 年报数据　·　美元　·　按公司财年对比</p></div><div class="tools"><select aria-label="财年" id="year"></select><button id="print">打印 / PDF</button><button id="csv">导出 CSV</button><button class="primary" id="export">下载研报 ↓</button></div></div>
+<div id="companies"></div>
+<div class="grid"><div class="left">
+<section><div class="title"><h2>财务趋势</h2><select id="metric" aria-label="财务指标"></select></div><div id="unit"></div><div id="chart"></div><div id="legend"></div></section>
+<section><div class="title"><h2 id="tabletitle">财务明细</h2><button id="sources">核对来源 ↗</button></div><div class="scroll"><table><thead><tr><th>公司</th><th>营收</th><th>同比</th><th>毛利率</th><th>净利润</th><th>研发费用</th></tr></thead><tbody id="body"></tbody></table></div><p id="note"></p></section>
+</div>
+<section class="assistant"><div class="title"><h2><span>✦</span> 研究助手</h2><button id="clear">清空</button></div>
+<div id="chat" aria-live="polite"></div><div class="prompts"><button>对比全部公司营收同比</button><button>英伟达和 AMD 近三年毛利率趋势</button><button>生成当前公司的财务简报</button></div>
+<form id="ask"><textarea id="question" rows="2" maxlength="500" required placeholder="试试「加入苹果，比较净利率」" aria-label="研究问题"></textarea><div><small id="mode"></small><button class="primary" id="send">发送 ↑</button></div></form></section>
+</div>
+<footer>仅供财报研究，不构成投资建议。财年起止时间及业务口径可能不同。缺失项以 — 显示，未按零值计算。</footer>
+</main>
+<dialog id="settings"><h2>模型设置</h2><p>本地模式按关键词选择工具，不调用大模型。在线模式会将问题、近期对话和所选公开财务数据发送到对应服务，可能产生费用。</p>
+<label>模型服务<select id="provider"><option value="offline">本地规则 · 无需密钥</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="ollama">Ollama · 本机 11434</option></select></label>
+<label id="mlabel">模型名称<input id="modelname"></label><label id="klabel">API Key<input id="key" type="password" autocomplete="off"></label><p id="providerNote"></p>
+<div class="tools"><button id="cancel">取消</button><button class="primary" id="save">应用设置</button></div></dialog>
+<dialog id="refs"><h2>财报来源</h2><p>金额按亿美元展示。点击财报日期查看 SEC 申报文件。刷新需在启动前设置 SEC_USER_AGENT。</p><div id="filings"></div><p id="status" role="status"></p><button id="done">关闭</button></dialog>
+</body></html>
