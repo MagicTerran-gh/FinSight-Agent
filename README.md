@@ -1,14 +1,94 @@
-# FinSight Agent
+# FinSight Agent | 多智能体行业研究台
 
-**Compare SEC annual filings, ask follow-up questions and export source-linked financial reports.**
+> 对比英伟达和 AMD 近三年毛利率趋势 → 查看每个财年的 10-K 来源 → 核对草稿 → 加上苹果，比较净利率。
+
+Python · FastAPI · Qdrant · BM25 · SQLite · MCP · DeepSeek / OpenAI / Ollama
+
+## 运行研究台
+
+使用 Python 3.11–3.13（本机验证 3.13）。Windows 双击 `start.cmd` 可创建项目虚拟环境并启动。首次安装需联网。也可手动执行以下命令。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 studio.py --open
+```
+
+macOS / Linux 将解释器路径换为 `.venv/bin/python`。浏览器打开 http://127.0.0.1:8765 ，端口冲突时设置环境变量 `FINSIGHT_PORT`。仅限个人本机使用。历史记录是本机共享的，没有账户隔离。不要开放到公网。
+
+1. 在「多智能体研究室」点击开始研究。默认使用年度 SEC 快照和规则，不需要密钥。支持 8 家公司、7 项指标。可试「微软和苹果 2024 年营收同比」「英伟达和 AMD 近三年毛利率趋势」「生成当前公司的财务简报」。
+2. 核对 F 编号及对应 SEC 链接、财年、缺失项和 D 编号文档摘录。确认后下载 Markdown。退回后可以修改问题重新生成。上方看板的快捷导出只包含看板数据，不会导出研究草稿。
+3. 从研究历史打开已通过的记录，勾选沿用筛选，输入「加上苹果，比较净利率」。SQLite 保留问题、计划、引用、报告、审批状态及父记录 ID，列表显示最近 50 条。追问继承上一份已通过报告的筛选，在线模式另提供上一轮问题。
+4. 可在模型设置中选支持工具调用的模型。正常研究请求包含规划工具调用、分析和基于检索证据撰写三次生成。在线请求可能收费，HTTP 402 请检查余额或切回本地。请勿提交密钥。切换到在线前检查资料是否可发送。
+
+## 研究流程
+
+```mermaid
+flowchart LR
+    P[任务规划] --> A[财务分析]
+    P --> R[文档研究]
+    A --> V[核查数值与来源]
+    R --> W[研报撰写]
+    V --> W
+    W --> H{人工确认}
+    H -->|通过| M[下载 / 继续追问]
+    H -->|退回| N[调整问题]
+```
+
+研究台采用有边界的角色协作。在线规划调用白名单工具，返回结构化参数，使用本地计算结果生成分析。财报查询与文档检索异步并行。核查器从快照复算并比对数值、日期和来源。写作阶段读取检索片段，检查引用编号和新增阿拉伯数字，未通过的解读会被省略。离线模式使用规则和模板。程序无法确认每句观点都有原文支持，也不会校验 SEC 快照本身是否准确，需人工复核。
+
+`POST /api/research` 以 NDJSON 推送阶段进度，非逐 token 输出。最多两个并发研究任务，流程等待上限 240 秒，单次模型请求超时 65 秒，特定 429、5xx 和连接超时最多退避重试两次。超时后已发出的后台线程请求可能继续执行。日志仅记录阶段和错误类型。密钥不写入报告。缓存和明文报告位于 `.cache/`，勿分享该目录。
+
+## 检索与知识库
+
+- 财务路径以公司、财年和指标为粒度生成 391 条快照记录，使用字符 TF-IDF、Qdrant 内存索引、公司和财年过滤、别名归一与精确标签校验。增长率附两年来源。刷新后的记录数量可变化。
+- 文档路径默认搜索内置口径。把可信的文本型 PDF、UTF-8 TXT 或 Markdown 放入项目根目录下的 `knowledge/`，勾选检索文档。每次重建索引，按页分段，每段 480 字符，重叠 80。单文件最多 15 MB，总计最多 1500 段。扫描件需先 OCR。该目录已被 Git 忽略。勾选后，检索片段可能保存到本地报告或发送给所选模型。
+- Qdrant 余弦检索与 BM25 词项检索通过倒数排名融合（RRF），按短语命中和双字覆盖率重排。默认向量为字符 TF-IDF。可在启动前设置 `FINSIGHT_EMBED_MODEL` 为本机 Ollama 已安装的嵌入模型名称，文档向量改走本机 /api/embed。嵌入模型和聊天模型分别设置。
+- 只对比已披露财年。当前行业研究指自选上市公司样本比较，不覆盖全市场，也不预测股价。
+
+## MCP 工具
+
+通过 stdio 启动 `mcp_server.py`。在支持 MCP 的客户端中配置以下内容，将两个路径替换为实际绝对路径。服务只读取仓库快照和内置说明，不读取个人文档、审批记录和网页刷新缓存。
+
+```json
+{
+  "mcpServers": {
+    "finsight": {
+      "command": "C:/projects/FinSight-Agent/.venv/Scripts/python.exe",
+      "args": ["-X", "utf8", "C:/projects/FinSight-Agent/mcp_server.py"]
+    }
+  }
+}
+```
+
+| 工具 | 示例参数 |
+| --- | --- |
+| lookup_metric | `{"ticker":"NVDA","year":2025,"query":"毛利率"}` |
+| compare_companies | `{"symbols":["AMD","NVDA"],"year":2025,"metric":"growth","action":"trend"}` |
+| search_notes | `{"query":"营收同比"}` |
+| draft_report | `{"question":"比较两家毛利率趋势","symbols":["NVDA","AMD"],"year":2025,"metric":"margin"}` |
+
+## 复现测试
+
+在安装好依赖的虚拟环境中执行以下命令。测试不使用付费密钥。为复现默认检索，请清除可选的嵌入模型环境变量。
+
+```sh
+python -X utf8 -m unittest -v
+python -X utf8 retrieval.py
+python -X utf8 eval_agent.py
+```
+
+用例包含 MCP 子进程握手及四工具调用、PDF 页码、模拟模型与引用校验、数值篡改、审批和历史追问。12 条指标开发样例上，别名和标签校验将 Top-1 从 8/12 提高至 12/12，另有 4 条空结果检查。eval_agent.py 单独检查 12 条离线规划用例，输出 trace.json。样例参与过规则调整，结果不可外推。真实模型、额度和本地神经嵌入需按各自配置验证。
+
+## 基础财报看板与单轮助手
 
 FinSight 是一款在本机运行的中文财报研究工具。选择公司和财年，或直接问“英伟达和 AMD 近三年毛利率趋势”。接着输入“加入苹果，比较净利率”，图表、明细表和研究助手会使用同一组筛选条件。
 
 [示例研报](NVDA-AMD.md) · [下载示例 CSV](NVDA-AMD.csv) · [SEC 数据文档](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [DeepSeek 工具调用](https://api-docs.deepseek.com/guides/function_calling)
 
-## 快速启动
+### 轻量模式
 
-需要 Python 3.10+，运行和测试只使用标准库。Windows 可双击 `start.cmd`。也可在项目目录运行：
+如仅需要基础看板，使用 Python 3.10+ 标准库运行以下命令。该入口不含研究室。
 
 ```sh
 python app.py --open
@@ -62,7 +142,7 @@ python app.py --open
 ## 测试
 
 ```sh
-python -m unittest -v
+python -m unittest -v test_finsight test_provider
 ```
 
 测试覆盖 10-K 提取、财务公式、缺失值、跨轮选择、工具参数校验、本地 HTTP 接口和模拟 DeepSeek 两轮 HTTP 交互。自动化测试不使用付费服务。真实模型验证可在页面中发送问题，确认返回“模型解读”。`/api/status` 仅返回当前进程已成功完成工具调用和摘要的模型服务名称。

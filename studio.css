@@ -1,0 +1,21 @@
+#studio {margin:0 0 20px;border-top:3px solid #087f73;padding:20px 24px}
+#studio .title,.compose,.flags,.actions,#sourcesList {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#studio h2 {margin:4px 0}
+#studio .title {justify-content:space-between}
+#archive {max-width:min(100%,360px)}
+.compose {margin:14px 0 8px}
+#topic {flex:1;min-width:0;padding:13px 16px;border-radius:10px;border:1px solid #c9d9e5;font:inherit;color:#153649}
+.flags label,#policy {font-size:13px;color:#4e6676;margin:4px 0}
+#progress,#stage,#studio a {font-size:14px;font-weight:600;color:#06756e}
+#progress:not(:empty),#draft {padding-top:14px}
+#paper {white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui;max-height:400px;overflow:auto;background:#f2f7f7;padding:18px;border-radius:12px}
+.actions {justify-content:flex-end;margin-top:10px}
+#studio [hidden] {display:none}
+@media(max-width:580px){.compose{display:grid}#studio{padding:14px}#topic{width:100%}}
+@media print {#studio{display:none}}
+
+#paper p {margin:4px 0;color:#274459}
+#paper h3 {font-size:15px;color:#006c62;margin:16px 0 6px}
+#paper h3:first-child {margin-top:0}
+#sourcesList {max-height:84px;overflow:auto}
+#draft .actions {margin-top:16px}

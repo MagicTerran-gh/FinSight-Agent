@@ -9,3 +9,7 @@ __pycache__/
 *.log
 *.pem
 *.key
+
+knowledge/
+trace.json
+.ruff_cache/
