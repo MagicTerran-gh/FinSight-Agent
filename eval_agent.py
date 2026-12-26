@@ -1,8 +1,9 @@
 """Offline regression harness for the original FinSight rule-based planner."""
 
 import json
-from time import perf_counter
 from pathlib import Path
+from time import perf_counter
+
 import agent
 from finance import snapshot
 

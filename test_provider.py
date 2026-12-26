@@ -19,6 +19,17 @@ class Inference(BaseHTTPRequestHandler):
         self.server.calls.append((self.path, self.headers.get("Authorization"), body))
         if "tools" in body:
             args = {"symbols": ["NVDA", "AMD"], "metric": "margin", "year": 2025}
+            name = "trend"
+            if body["tools"][0]["function"]["name"] == "Plan":
+                name = "Plan"
+                args = dict(
+                    symbols=["AMD", "NVDA"],
+                    years=[2023, 2024, 2025],
+                    metrics=["margin"],
+                    action="trend",
+                    unsupported=[],
+                    clarification="",
+                )
             message = {
                 "role": "assistant",
                 "content": "",
@@ -26,12 +37,14 @@ class Inference(BaseHTTPRequestHandler):
                     {
                         "id": "call_1",
                         "type": "function",
-                        "function": {"name": "trend", "arguments": json.dumps(args)},
+                        "function": {"name": name, "arguments": json.dumps(args)},
                     }
                 ],
             }
         else:
             message = {"role": "assistant", "content": "两家公司的毛利率均上升。"}
+            if "documents" in body["messages"][-1]["content"]:
+                message["content"] = "毛利率可按财年对比 [F1]。口径详见说明 [D1]。"
         payload = json.dumps({"choices": [{"message": message}]}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -73,6 +86,38 @@ class TestProvider(unittest.TestCase):
             self.assertEqual(result["action"], "trend")
             self.assertIn("上升", result["summary"])
             self.assertNotIn("test-only", str(result))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_structured_graph_over_http(self):
+        from research import Task
+        from workflow import run_graph
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Inference)
+        server.calls = []
+        Thread(target=server.serve_forever, daemon=True).start()
+        endpoint = f"http://127.0.0.1:{server.server_port}/chat/completions"
+        try:
+            with patch.dict(
+                agent.PROVIDERS, {"deepseek": (endpoint, "TEST_KEY", "fixture")}
+            ):
+                task = Task(
+                    question="比较英伟达和AMD近三年毛利率",
+                    year=2025,
+                    metric="margin",
+                    symbols=["AMD"],
+                    key="test-only",
+                    provider="deepseek",
+                )
+                draft = list(run_graph(snapshot(), task, "", None, None))[-1]
+                self.assertEqual(len(draft["citations"]), 6)
+                self.assertIn("毛利率可按财年对比", draft["report"])
+                self.assertEqual(len(server.calls), 2)
+                self.assertEqual(
+                    server.calls[0][2]["tools"][0]["function"]["name"], "Plan"
+                )
+                self.assertNotIn("test-only", str(draft))
         finally:
             server.shutdown()
             server.server_close()

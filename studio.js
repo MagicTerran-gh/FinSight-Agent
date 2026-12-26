@@ -1,11 +1,11 @@
 (() => {
   const panel = document.createElement("section");
   panel.id = "studio";
-  panel.innerHTML = '<div class="title"><div><small>FINSIGHT　 /　 RESEARCH</small><h2>多智能体研究室</h2></div><select id="archive" aria-label="研究历史"></select></div>' +
+  panel.innerHTML = '<div class="title"><div><small>FINSIGHT　 /　 LANGCHAIN + LANGGRAPH</small><h2>LangGraph 研究室</h2></div><select id="archive" aria-label="研究历史"></select></div>' +
     '<div class="compose"><input id="topic" maxlength="500" aria-label="研究主题" value="对比英伟达和 AMD 近三年毛利率趋势"><button class="primary" id="runStudy">开始研究 →</button></div>' +
     '<div class="flags"><label><input type="checkbox" id="useDocs"> 检索本地 knowledge 文件夹</label><label id="continueBox" hidden><input id="follow" type="checkbox"> 沿用此报告的公司、财年和指标</label></div>' +
-    '<p id="policy">默认使用上方筛选和模型设置。在线研究会发送问题、财务数据和选中的文档片段，可能产生费用。报告保存在本机。</p>' +
-    '<div id="progress" role="status"></div><article id="draft" hidden><div class="title"><h2 id="studyTitle"></h2><strong id="stage"></strong></div><div id="paper"></div><div id="sourcesList"></div><div class="actions"><button id="reject">退回草稿</button><button class="primary" id="approve">已核对，通过</button><a id="download">下载研报 ↓</a></div></article>';
+    '<p id="policy">默认使用上方筛选和模型设置。在线研究会发送问题、财务数据和选中的文档片段，可能产生费用。报告与研究检查点保存在本机。</p>' +
+    '<div id="progress" role="status"></div><article id="draft" hidden><div class="title"><h2 id="studyTitle"></h2><strong id="stage"></strong></div><div id="paper"></div><div id="sourcesList"></div><div class="actions"><button id="reject">退回并编辑问题</button><button class="primary" id="approve">已核对，通过</button><a id="download">下载研报 ↓</a></div></article>';
   $("companies").after(panel);
   let current;
   const states = {pending:"待核对", approved:"已通过", rejected:"已退回"};
@@ -59,7 +59,7 @@
   async function decide(status){
     try{
       const item=await api("reports/"+current.id+"/"+status,{});
-      show(item);$("progress").textContent=$("progress").textContent.replace("待人工确认",states[item.status]);await refreshList(item.id);
+      show(item);if(status==="rejected"){$("topic").value=item.question;$("topic").focus();}$("progress").textContent=$("progress").textContent.replace("待人工确认",states[item.status]);await refreshList(item.id);
     }catch{$("progress").textContent="状态已变化，请重新打开历史记录。"}
   }
   $("approve").onclick=()=>decide("approved");

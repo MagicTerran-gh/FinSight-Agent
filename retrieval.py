@@ -1,12 +1,14 @@
 """Local SEC metric retrieval lab. No cloud credentials or LLM required."""
 
-from collections import Counter
 import argparse
+import hashlib
 import json
+import os
 import re
-import math
-from qdrant_client import QdrantClient, models
-from finance import snapshot, rows, SYMBOLS, METRICS, display
+import sqlite3
+from collections import Counter
+
+from finance import BASE, METRICS, SYMBOLS, display, rows, snapshot
 
 ALIASES = dict(
     revenue="营业收入 销售额 营业额",
@@ -48,55 +50,69 @@ def corpus(data=None):
 
 
 class Index:
-    def __init__(self, data=None):
-        self.docs = list(corpus(data))
-        counts = Counter(t for d in self.docs for t in terms(d["text"]))
-        self.weights = {
-            t: 1 + math.log((1 + len(self.docs)) / (1 + n)) for t, n in counts.items()
-        }
-        self.client = QdrantClient(":memory:")
-        self.client.create_collection(
-            "facts",
-            vectors_config=models.VectorParams(
-                size=len(counts), distance=models.Distance.COSINE
-            ),
-        )
-        self.client.upsert(
-            "facts",
-            points=[
-                models.PointStruct(id=i, vector=self.vector(d["text"]), payload=d)
-                for i, d in enumerate(self.docs)
-            ],
-        )
+    """One immutable SQL dataset per financial snapshot. No similarity search for numbers."""
 
-    def vector(self, text):
-        freq = terms(text)
-        return [freq[k] * v for k, v in self.weights.items()]
+    def __init__(self, data=None):
+        data = data or snapshot()
+        self.version = hashlib.sha256(
+            json.dumps(data, sort_keys=True).encode()
+        ).hexdigest()
+        dsn = os.getenv("FINSIGHT_POSTGRES")
+        self.mark = "%s" if dsn else "?"
+        if dsn:
+            import psycopg
+
+            self.client = psycopg.connect(dsn, connect_timeout=5)
+        else:
+            folder = BASE / ".cache"
+            folder.mkdir(exist_ok=True)
+            self.client = sqlite3.connect(folder / "metrics.db", timeout=15)
+        db = self.client
+        db.execute("""CREATE TABLE IF NOT EXISTS metrics(
+            version TEXT, ticker TEXT, year INTEGER, metric TEXT, payload TEXT,
+            PRIMARY KEY(version,ticker,year,metric))""")
+        if not db.execute(
+            "SELECT 1 FROM metrics WHERE version=" + self.mark + " LIMIT 1",
+            (self.version,),
+        ).fetchone():
+            with_cursor = db.cursor()
+            with_cursor.executemany(
+                "INSERT INTO metrics VALUES ("
+                + ",".join([self.mark] * 5)
+                + ") ON CONFLICT DO NOTHING",
+                [
+                    (
+                        self.version,
+                        d["ticker"],
+                        d["year"],
+                        d["metric"],
+                        json.dumps(d, ensure_ascii=False),
+                    )
+                    for d in corpus(data)
+                ],
+            )
+            with_cursor.close()
+        db.commit()
 
     def search(self, symbol, year, query, enhanced=True):
-        if enhanced:
-            # Longest first so 净利润率 is not parsed as 净利润.
-            patterns = [
-                (a, k) for k, v in ALIASES.items() for a in v.split() + [METRICS[k]]
-            ]
-            for a, k in sorted(patterns, key=lambda pair: -len(pair[0])):
-                if a in query:
-                    query = METRICS[k]
-                    break
-            else:
-                return []
-        filters = models.Filter(
-            must=[
-                models.FieldCondition(key=k, match=models.MatchValue(value=v))
-                for k, v in [("ticker", symbol.upper()), ("year", year)]
-            ]
-        )
-        results = self.client.query_points(
-            "facts", query=self.vector(query), query_filter=filters, limit=3
-        ).points
-        return [
-            p.payload for p in results if not enhanced or p.payload["label"] == query
+        patterns = [
+            (a, k) for k, v in ALIASES.items() for a in v.split() + [METRICS[k]]
         ]
+        key = next(
+            (
+                k
+                for a, k in sorted(patterns, key=lambda p: -len(p[0]))
+                if a == query or (enhanced and a in query)
+            ),
+            None,
+        )
+        if key is None:
+            return []
+        sql = "SELECT payload FROM metrics WHERE version={} AND ticker={} AND year={} AND metric={}"
+        row = self.client.execute(
+            sql.format(*[self.mark] * 4), (self.version, symbol.upper(), year, key)
+        ).fetchone()
+        return [json.loads(row[0])] if row else []
 
 
 CASES = [
@@ -116,7 +132,12 @@ CASES = [
 
 
 def evaluate(index):
-    print("Indexed:", len(index.docs))
+    print(
+        "Indexed:",
+        index.client.execute(
+            "SELECT COUNT(*) FROM metrics WHERE version=" + index.mark, (index.version,)
+        ).fetchone()[0],
+    )
     for mode in (False, True):
         hits = 0
         for sym, year, q, answer in CASES:
@@ -126,12 +147,14 @@ def evaluate(index):
             if not ok:
                 print("Miss:", sym, year, q, result[0]["label"] if result else "-")
         print(
-            "Alias + exact guard" if mode else "TF-IDF only",
+            "Aliases + SQL" if mode else "Exact SQL",
             "Top-1:",
             hits,
             "/",
             len(CASES),
         )
+        if mode and hits != len(CASES):
+            raise AssertionError("指标映射回归失败")
     for args in [
         ("AMD", 2019, "营收同比"),
         ("NVDA", 2025, "股价"),

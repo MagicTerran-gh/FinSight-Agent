@@ -1,19 +1,21 @@
 import json
 import sys
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 from unittest.mock import patch
+
 import httpx
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pypdf import PdfWriter
-from pypdf.generic import NameObject, DictionaryObject, DecodedStreamObject
-import studio
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
 import research
+import studio
 from finance import BASE, snapshot
 from knowledge_base import Library
-from retrieval import Index, CASES
+from retrieval import CASES, Index
 
 REQ = dict(
     question="比较英伟达和 AMD 近三年毛利率趋势",
@@ -44,11 +46,8 @@ class TestTools(unittest.TestCase):
             page[NameObject("/Contents")] = stream
             pdf.write(Path(root) / "sample.pdf")
             lib = Library(Path(root))
-            try:
-                hit = lib.search("accelerator")[0]
-                self.assertEqual((hit["source"], hit["page"]), ("sample.pdf", 2))
-            finally:
-                lib.client.close()
+            hit = lib.search("accelerator")[0]
+            self.assertEqual((hit["source"], hit["page"]), ("sample.pdf", 2))
 
     def test_embedding_adapter(self):
         import os
@@ -67,10 +66,7 @@ class TestTools(unittest.TestCase):
             patch("knowledge_base.httpx.post", side_effect=embed),
         ):
             lib = Library(None)
-            try:
-                self.assertIn("毛利率", lib.search("毛利率")[0]["text"])
-            finally:
-                lib.client.close()
+            self.assertIn("毛利率", lib.search("毛利率")[0]["text"])
 
     def test_guard(self):
         db = snapshot()
@@ -158,20 +154,25 @@ class Studio(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_model_rag(self):
-        fn = dict(
-            name="trend",
-            arguments=json.dumps({k: v for k, v in REQ.items() if k != "question"}),
+        from planning import Plan
+
+        plan = Plan(
+            symbols=["AMD", "NVDA"],
+            years=[2023, 2024, 2025],
+            metrics=["margin"],
+            action="trend",
+            unsupported=[],
+            clarification="",
         )
         for text, expected in [
             ("仅作比较 [F1] [D1]", "仅作比较"),
             ("虚构 999 [F999]", "已省略"),
         ]:
-            responses = [
-                {"tool_calls": [dict(id="t", function=fn)]},
-                {"content": "分析"},
-                {"content": text},
-            ]
-            with patch("research.complete", side_effect=responses) as mock:
+            with (
+                patch("planning.chat") as model,
+                patch("research.complete", return_value={"content": text}) as mock,
+            ):
+                model.return_value.with_structured_output.return_value.invoke.return_value = plan
                 item = await self.submit(provider="deepseek")
                 self.assertIn(expected, item["report"])
                 self.assertIn("documents", mock.call_args.args[1][-1]["content"])

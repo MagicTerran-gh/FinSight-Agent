@@ -3,8 +3,6 @@
 import json
 import os
 import re
-from urllib.error import HTTPError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from finance import METRICS, SYMBOLS, display, rows
 
@@ -22,7 +20,7 @@ PROVIDERS = {
     "ollama": ("http://127.0.0.1:11434/v1/chat/completions", None, "qwen3:4b"),
 }
 ALIASES = {
-    "growth": "同比|增速|营收增长|增长率",
+    "growth": "营收同比|收入同比|营收增长率|收入增长率|营收增速|同比|增速|营收增长|增长率",
     "margin": "毛利率",
     "net": "净利率|净利润率",
     "intensity": "研发投入占比|研发费用率|研发强度",
@@ -125,9 +123,13 @@ def execute(data, action, args):
             line = f"{r['symbol']}  {display(m, r[m])}"
             if action == "report":
                 extra = ("revenue", "income", "growth", "margin")
-                line += "（" + "，".join(
-                    f"{METRICS[k]} {display(k, r.get(k))}" for k in extra if k != m
-                ) + "）"
+                line += (
+                    "（"
+                    + "，".join(
+                        f"{METRICS[k]} {display(k, r.get(k))}" for k in extra if k != m
+                    )
+                    + "）"
+                )
             lines.append(line)
     missing = [x for x in s if x not in [r["symbol"] for r in ranked]]
     if missing:
@@ -135,40 +137,105 @@ def execute(data, action, args):
     return "\n".join(lines)
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
+def chat(options):
+    import httpx
+    from langchain_openai import ChatOpenAI
+
+    provider = options["provider"]
+    url, var, default = PROVIDERS[provider]
+    name = options.get("model") or default
+    if provider == "ollama":
+        from langchain_ollama import ChatOllama
+
+        return ChatOllama(
+            model=name,
+            base_url="http://127.0.0.1:11434",
+            client_kwargs={"timeout": 65, "trust_env": False},
+            temperature=0,
+        )
+    key = options.get("key") or os.getenv(var)
+    if not key:
+        raise ValueError("请在模型设置中输入 API Key 或使用离线模式")
+    return ChatOpenAI(
+        model=name,
+        api_key=key,
+        base_url=url.removesuffix("/chat/completions"),
+        http_client=httpx.Client(follow_redirects=False, trust_env=False),
+        extra_body={"thinking": {"type": "disabled"}}
+        if provider == "deepseek"
+        else None,
+        temperature=0,
+        timeout=65,
+        max_retries=2,
+        use_responses_api=False,
+    )
 
 
 def complete(options, messages, tools):
-    url, var, default = PROVIDERS[options["provider"]]
-    key = options.get("key") or (os.getenv(var) if var else None)
-    if var and not key:
-        raise ValueError("请在模型设置中输入 API Key 或使用离线模式")
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["Authorization"] = "Bearer " + key
-    payload = {"model": options.get("model") or default, "messages": messages}
-    if options["provider"] == "deepseek":
-        payload["thinking"] = {"type": "disabled"}
+    from langchain_core.messages import convert_to_openai_messages
+
+    model = chat(options)
     if tools:
-        payload["tools"] = tools
-        if options["provider"] == "openai":
-            payload["tool_choice"] = "required"
-    req = Request(url, data=json.dumps(payload).encode(), headers=headers)
+        kwargs = {"tool_choice": "required"} if options["provider"] == "openai" else {}
+        model = model.bind_tools(tools, **kwargs)
     try:
-        with build_opener(NoRedirect()).open(req, timeout=65) as response:
-            return json.load(response)["choices"][0]["message"]
-    except HTTPError as e:
+        return convert_to_openai_messages([model.invoke(messages)])[0]
+    except Exception as exc:
+        raise ValueError("模型调用失败，请检查连接、密钥和模型工具支持") from exc
+
+
+def check_scope(q):
+    normalized = q
+    for symbol, (_, name) in SYMBOLS.items():
+        normalized = re.sub(symbol + "|" + name, " COMPANY ", normalized, flags=re.I)
+    normalized = re.sub(r"\s+COMPANY\s+", "@", normalized)
+    fragments = re.findall(
+        r"(?:比较|对比|加入|加上|和|与|、)\s*([一-龥]{2,12}?)(?=和|与|、|的|20\d\d|近|营收|毛利率|净利率|$)",
+        normalized,
+    )
+    unknown = [
+        x
+        for x in fragments
+        if not re.search(
+            "全部|所有|公司|指标|收入|营收|研发|利率|利润|增长|盈利|财年|走势|趋势|风险|报告|简报|财报|排名|同比|投入|变化|比较|解释|分析|数据|最高|差异|三年",
+            x,
+        )
+    ]
+    unknown += re.findall(
+        r"腾讯|阿里巴巴|阿里云|百度|小米|华为|京东|美团|比亚迪|英特尔|台积电|三星|奈飞|茅台|拼多多|特斯拉能源|字节跳动",
+        q,
+    )
+    words = re.findall(r"(?<![A-Za-z])[A-Z]{2,8}(?![A-Za-z])", q)
+    unknown += [
+        w
+        for w in words
+        if w not in SYMBOLS
+        and w
+        not in {
+            "FY",
+            "SEC",
+            "AI",
+            "USD",
+            "GPU",
+            "CPU",
+            "PDF",
+            "CEO",
+            "GAAP",
+            "EBIT",
+            "RAG",
+        }
+    ]
+    if unknown:
         raise ValueError(
-            f"模型接口 HTTP {e.code}，请检查模型名称、密钥及配额"
-        ) from None
+            "暂不支持以下公司或术语，请调整范围：" + "、".join(dict.fromkeys(unknown))
+        )
 
 
 def answer(data, request, call=complete):
     q = request["question"].strip()
     if not 0 < len(q) <= 500:
         raise ValueError("请输入 1 至 500 字的问题")
+    check_scope(q)
     current = {k: request[k] for k in ("symbols", "year", "metric")}
     validate(data, **current)
     provider = request.get("provider", "offline")

@@ -1,11 +1,12 @@
 """Read-only stdio tools. No implicit access to private PDFs or API keys."""
 
 from mcp.server.fastmcp import FastMCP
-from finance import snapshot
+
 from agent import execute
-from retrieval import Index
-from research import Task, pipeline
+from finance import snapshot
 from knowledge_base import Library
+from research import Task, pipeline
+from retrieval import Index
 
 server = FastMCP("FinSight")
 
@@ -32,10 +33,7 @@ def compare_companies(
 def search_notes(query: str) -> list[dict]:
     """Search built-in Chinese accounting notes, excluding private files."""
     lib = Library(None)
-    try:
-        return lib.search(query)
-    finally:
-        lib.client.close()
+    return lib.search(query)
 
 
 @server.tool()

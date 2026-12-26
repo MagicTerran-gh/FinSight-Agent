@@ -2,14 +2,16 @@
 
 import asyncio
 import json
+import logging
 import re
 import time
-import logging
-from urllib.error import URLError
-from pydantic import BaseModel, Field, ConfigDict, SecretStr
 from typing import Literal
-from agent import answer, complete, validate
-from finance import rows, display, METRICS
+from urllib.error import URLError
+
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
+
+from agent import complete
+from finance import METRICS, display, rows
 from knowledge_base import Library
 from retrieval import Index
 
@@ -43,16 +45,6 @@ def retry(options, messages, tools):
             time.sleep(0.5 * 2**attempt)
 
 
-def planner(data, task, history):
-    if re.search("股价|预测|买入|卖出|季度|估值", task.question):
-        raise ValueError("仅支持年度财报研究")
-    request = task.model_dump(exclude={"key", "parent", "include_files"})
-    request.update(key=task.key.get_secret_value(), history=history)
-    result = answer(data, request, call=retry)
-    validate(data, result["symbols"], result["year"], result["metric"])
-    return {k: result[k] for k in ("symbols", "year", "metric", "action", "summary")}
-
-
 def analyst(data, plan):
     y = plan["year"]
     m = plan["metric"]
@@ -62,6 +54,8 @@ def analyst(data, plan):
         if plan["action"] == "report"
         else [m]
     )
+    years = plan.get("years", years)
+    metrics = plan.get("metrics", metrics)
     records = []
     missing = []
     index = Index(data)
@@ -83,14 +77,11 @@ def analyst(data, plan):
 
 def researcher(question, metric, include_files):
     lib = Library() if include_files else Library(None)
-    try:
-        snippets = lib.search(question, 3)
-        for d in lib.search(METRICS[metric], 1):
-            if d not in snippets:
-                snippets.append(d)
-        return snippets
-    finally:
-        lib.client.close()
+    snippets = lib.search(question, 3)
+    for d in lib.search(METRICS[metric], 1):
+        if d not in snippets:
+            snippets.append(d)
+    return snippets
 
 
 def auditor(data, records, plan):
@@ -118,7 +109,9 @@ def auditor(data, records, plan):
 
 def writer(task, plan, records, missing, docs, rank):
     label = METRICS[plan["metric"]]
-    title = f"FY{plan['year']} · {label} | {' / '.join(plan['symbols'])}"
+    period = "、".join(f"FY{y}" for y in plan["years"])
+    labels = "、".join(METRICS[k] for k in plan["metrics"])
+    title = f"{period} · {labels} | {' / '.join(plan['symbols'])}"
     lines = [
         "# " + title,
         "",
@@ -161,6 +154,11 @@ def writer(task, plan, records, missing, docs, rank):
         if (
             not citations
             or any(
+                not re.search(r"\[[FD]\d{1,3}\]", part)
+                for part in re.split(r"[。！？\n]+", content)
+                if part.strip()
+            )
+            or any(
                 not 1 <= int(n) <= len(records if kind == "F" else docs)
                 for kind, n in citations
             )
@@ -195,29 +193,14 @@ def writer(task, plan, records, missing, docs, rank):
     return title, re.sub(r"\n{3,}", "\n\n", "\n\n".join(lines))
 
 
-async def pipeline(data, task, history=""):
-    yield {"step": "规划公司、指标与财年"}
-    p = await asyncio.to_thread(planner, data, task, history)
-    yield {
-        "step": "并行检索文档与财务数据",
-        "plan": {k: v for k, v in p.items() if k != "summary"},
-    }
-    (facts, missing), docs = await asyncio.gather(
-        asyncio.to_thread(analyst, data, p),
-        asyncio.to_thread(researcher, task.question, p["metric"], task.include_files),
-    )
-    yield {"step": f"复核 {len(facts)} 项财务数据与来源"}
-    rank = auditor(data, facts, p)
-    yield {"step": "生成带引用的研究草稿"}
-    title, report = await asyncio.to_thread(writer, task, p, facts, missing, docs, rank)
-    yield dict(
-        step="待人工确认",
-        title=title,
-        report=report,
-        question=task.question,
-        parent=task.parent,
-        provider=task.provider,
-        plan={k: v for k, v in p.items() if k != "summary"},
-        sources=list(dict.fromkeys(url for f in facts for url in f["sources"])),
-        citations=[f["sources"] for f in facts],
-    )
+async def pipeline(data, task, history="", *, uid=None, db=None):
+    from workflow import run_graph
+
+    # Graph nodes run in worker threads. The public stream never contains model credentials.
+    events = run_graph(data, task, history, uid, db)
+    try:
+        while (event := await asyncio.to_thread(next, events, None)) is not None:
+            yield event
+    finally:
+        if not events.gi_running:
+            events.close()

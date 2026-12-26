@@ -1,26 +1,31 @@
 """Local single-user FastAPI service."""
 
 import asyncio
+import base64
 import json
-import sqlite3
-import uuid
 import logging
 import os
+import secrets
+import sqlite3
 import threading
+import uuid
 import webbrowser
 from contextlib import closing
-from fastapi import FastAPI, Request, HTTPException
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import (
     FileResponse,
     HTMLResponse,
-    StreamingResponse,
-    PlainTextResponse,
     JSONResponse,
+    PlainTextResponse,
+    StreamingResponse,
 )
-from fastapi.exceptions import RequestValidationError
+
 import app
-from finance import BASE, SYMBOLS
+import jobs
 from agent import answer
+from finance import BASE, SYMBOLS
 from research import Task, pipeline
 
 api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -35,6 +40,8 @@ def db():
     c.execute(
         "CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,status TEXT,payload TEXT)"
     )
+    c.execute("""CREATE TABLE IF NOT EXISTS approvals(
+        id TEXT PRIMARY KEY, decision TEXT, actor TEXT, decided_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
     return c
 
 
@@ -61,6 +68,15 @@ async def local(request: Request, call_next):
         or int(h["content-length"]) > 32768
     ):
         return PlainTextResponse("Invalid body", 400)
+    password = os.getenv("FINSIGHT_PASSWORD")
+    if password:
+        expected = b"Basic " + base64.b64encode(("research:" + password).encode())
+        if not secrets.compare_digest(h.get("authorization", "").encode(), expected):
+            return PlainTextResponse(
+                "Authentication required",
+                401,
+                headers={"WWW-Authenticate": 'Basic realm="FinSight"'},
+            )
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["Content-Security-Policy"] = (
@@ -143,11 +159,27 @@ def decide(id: str, decision: str):
     if decision not in {"approved", "rejected"}:
         raise HTTPException(400)
     with closing(db()) as c, c:
+        from workflow import resume
+
+        c.execute("BEGIN IMMEDIATE")
+        current = c.execute(
+            "SELECT status,payload FROM reports WHERE id=?", (id,)
+        ).fetchone()
+        if not current or current[0] != "pending":
+            raise HTTPException(409)
+        try:
+            resume(DB, json.loads(current[1]).get("run_id", id), decision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
         if not c.execute(
             "UPDATE reports SET status=? WHERE id=? AND status='pending'",
             (decision, id),
         ).rowcount:
             raise HTTPException(409)
+        c.execute(
+            "INSERT INTO approvals(id,decision,actor) VALUES(?,?,?)",
+            (id, decision, "research" if os.getenv("FINSIGHT_PASSWORD") else "local"),
+        )
     return load(id)
 
 
@@ -177,9 +209,11 @@ async def run(task: Task):
         async with slots:
             try:
                 async with asyncio.timeout(240):
-                    async for item in pipeline(app.data.copy(), task, context):
+                    uid = uuid.uuid4().hex
+                    async for item in pipeline(
+                        app.data.copy(), task, context, uid=uid, db=DB
+                    ):
                         if "report" in item:
-                            uid = uuid.uuid4().hex
                             with closing(db()) as c, c:
                                 c.execute(
                                     "INSERT INTO reports VALUES(?,?,?)",
@@ -205,6 +239,21 @@ async def run(task: Task):
     return StreamingResponse(events(), media_type="application/x-ndjson")
 
 
+@api.post("/api/jobs", status_code=202)
+def enqueue(task: Task):
+    return jobs.enqueue(DB, task)
+
+
+@api.get("/api/jobs/{job}")
+def job_status(job: str):
+    return jobs.status(DB, job)
+
+
+@api.post("/api/jobs/{job}/cancel")
+def cancel(job: str):
+    return jobs.status(DB, job, True)
+
+
 @api.get("/{asset}")
 def static(asset: str):
     if asset not in ("ui.js", "style.css", "studio.js", "studio.css"):
@@ -216,8 +265,9 @@ def static(asset: str):
 
 
 if __name__ == "__main__":
-    import uvicorn
     import sys
+
+    import uvicorn
 
     for s in SYMBOLS:
         path = app.CACHE / (s + ".json")
@@ -225,7 +275,7 @@ if __name__ == "__main__":
             saved = json.loads(path.read_text(encoding="utf8"))
             if max(saved) >= max(app.data[s]):
                 app.data[s] = saved
-    port = int(os.environ.get("FINSIGHT_PORT", "8765"))
+    port = int(os.environ.get("FINSIGHT_PORT", "8776"))
     if "--open" in sys.argv:
         threading.Timer(1.5, webbrowser.open, args=[f"http://127.0.0.1:{port}"]).start()
     uvicorn.run(api, host="127.0.0.1", port=port)

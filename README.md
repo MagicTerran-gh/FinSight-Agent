@@ -1,150 +1,93 @@
-# FinSight Agent | 多智能体行业研究台
+# FinSight · LangChain 与 LangGraph 财报研究台
 
-> 对比英伟达和 AMD 近三年毛利率趋势 → 查看每个财年的 10-K 来源 → 核对草稿 → 加上苹果，比较净利率。
+基于 SEC 年报的财务研究工具，支持 8 家美股公司、7 项年度指标。默认使用本地数据和规则规划，可选接入支持工具调用的语言模型。
 
-Python · FastAPI · Qdrant · BM25 · SQLite · MCP · DeepSeek / OpenAI / Ollama
+**示例问题**　比较英伟达和 AMD 2023 至 2025 财年的营收和毛利率趋势。
 
-## 运行研究台
-
-使用 Python 3.11–3.13（本机验证 3.13）。Windows 双击 `start.cmd` 可创建项目虚拟环境并启动。首次安装需联网。也可手动执行以下命令。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -X utf8 studio.py --open
-```
-
-macOS / Linux 将解释器路径换为 `.venv/bin/python`。浏览器打开 http://127.0.0.1:8765 ，端口冲突时设置环境变量 `FINSIGHT_PORT`。仅限个人本机使用。历史记录是本机共享的，没有账户隔离。不要开放到公网。
-
-1. 在「多智能体研究室」点击开始研究。默认使用年度 SEC 快照和规则，不需要密钥。支持 8 家公司、7 项指标。可试「微软和苹果 2024 年营收同比」「英伟达和 AMD 近三年毛利率趋势」「生成当前公司的财务简报」。
-2. 核对 F 编号及对应 SEC 链接、财年、缺失项和 D 编号文档摘录。确认后下载 Markdown。退回后可以修改问题重新生成。上方看板的快捷导出只包含看板数据，不会导出研究草稿。
-3. 从研究历史打开已通过的记录，勾选沿用筛选，输入「加上苹果，比较净利率」。SQLite 保留问题、计划、引用、报告、审批状态及父记录 ID，列表显示最近 50 条。追问继承上一份已通过报告的筛选，在线模式另提供上一轮问题。
-4. 可在模型设置中选支持工具调用的模型。正常研究请求包含规划工具调用、分析和基于检索证据撰写三次生成。在线请求可能收费，HTTP 402 请检查余额或切回本地。请勿提交密钥。切换到在线前检查资料是否可发送。
-
-## 研究流程
+研究室会返回 12 条带 SEC 来源的财务记录和研究草稿。审批前可以关闭服务，重启后从历史记录继续核对。
 
 ```mermaid
 flowchart LR
-    P[任务规划] --> A[财务分析]
-    P --> R[文档研究]
-    A --> V[核查数值与来源]
-    R --> W[研报撰写]
-    V --> W
-    W --> H{人工确认}
-    H -->|通过| M[下载 / 继续追问]
-    H -->|退回| N[调整问题]
+    P[研究规划] --> F[SQL 财务查询]
+    P --> E[文档混合检索]
+    F --> A[数据核查]
+    E --> A
+    A --> R{证据检查}
+    R -->|补充规划一次| P
+    R -->|通过| W[撰写草稿]
+    W --> H[人工审批]
 ```
 
-研究台采用有边界的角色协作。在线规划调用白名单工具，返回结构化参数，使用本地计算结果生成分析。财报查询与文档检索异步并行。核查器从快照复算并比对数值、日期和来源。写作阶段读取检索片段，检查引用编号和新增阿拉伯数字，未通过的解读会被省略。离线模式使用规则和模板。程序无法确认每句观点都有原文支持，也不会校验 SEC 快照本身是否准确，需人工复核。
+[工作流源码](workflow.py) · [规划与范围校验](planning.py) · [检索实现](knowledge_base.py) · [跨进程恢复测试](test_graph.py)
 
-`POST /api/research` 以 NDJSON 推送阶段进度，非逐 token 输出。最多两个并发研究任务，流程等待上限 240 秒，单次模型请求超时 65 秒，特定 429、5xx 和连接超时最多退避重试两次。超时后已发出的后台线程请求可能继续执行。日志仅记录阶段和错误类型。密钥不写入报告。缓存和明文报告位于 `.cache/`，勿分享该目录。
+## 快速开始
 
-## 检索与知识库
+Windows 用户先安装 Python 3.13，下载并解压仓库。首次启动需要联网安装依赖，离线研究无需 API Key。
 
-- 财务路径以公司、财年和指标为粒度生成 391 条快照记录，使用字符 TF-IDF、Qdrant 内存索引、公司和财年过滤、别名归一与精确标签校验。增长率附两年来源。刷新后的记录数量可变化。
-- 文档路径默认搜索内置口径。把可信的文本型 PDF、UTF-8 TXT 或 Markdown 放入项目根目录下的 `knowledge/`，勾选检索文档。每次重建索引，按页分段，每段 480 字符，重叠 80。单文件最多 15 MB，总计最多 1500 段。扫描件需先 OCR。该目录已被 Git 忽略。勾选后，检索片段可能保存到本地报告或发送给所选模型。
-- Qdrant 余弦检索与 BM25 词项检索通过倒数排名融合（RRF），按短语命中和双字覆盖率重排。默认向量为字符 TF-IDF。可在启动前设置 `FINSIGHT_EMBED_MODEL` 为本机 Ollama 已安装的嵌入模型名称，文档向量改走本机 /api/embed。嵌入模型和聊天模型分别设置。
-- 只对比已披露财年。当前行业研究指自选上市公司样本比较，不覆盖全市场，也不预测股价。
+双击 **start.cmd**，等浏览器打开 http://127.0.0.1:8776/ 。保持命令窗口运行，结束时按 Ctrl+C。start-studio.cmd 是同一个入口。
 
-## MCP 工具
+选择「本地模式」，在 **LangGraph 研究室** 输入「比较苹果和微软2023至2025年营收和毛利率」，点击「开始研究」。预期有 2 家公司、3 个财年、2 项指标，共 12 条财务记录。核对 SEC 链接后点「已核对，通过」，即可下载 Markdown。退回后可编辑问题重新生成。历史记录中可打开已通过报告并勾选沿用选择。
 
-通过 stdio 启动 `mcp_server.py`。在支持 MCP 的客户端中配置以下内容，将两个路径替换为实际绝对路径。服务只读取仓库快照和内置说明，不读取个人文档、审批记录和网页刷新缓存。
+另一个入口「研究助手」适合单个指标的快捷问答。多指标、跨年研究、文档检索、审批和恢复请用研究室。旧 app.py 仅保留快捷接口兼容性，主服务入口是 studio.py。
 
-```json
-{
-  "mcpServers": {
-    "finsight": {
-      "command": "C:/projects/FinSight-Agent/.venv/Scripts/python.exe",
-      "args": ["-X", "utf8", "C:/projects/FinSight-Agent/mcp_server.py"]
-    }
-  }
-}
-```
+启动脚本会创建独立的 .venv 并安装 requirements.lock 中的依赖。也可以从项目根目录手动启动。
 
-| 工具 | 示例参数 |
-| --- | --- |
-| lookup_metric | `{"ticker":"NVDA","year":2025,"query":"毛利率"}` |
-| compare_companies | `{"symbols":["AMD","NVDA"],"year":2025,"metric":"growth","action":"trend"}` |
-| search_notes | `{"query":"营收同比"}` |
-| draft_report | `{"question":"比较两家毛利率趋势","symbols":["NVDA","AMD"],"year":2025,"metric":"margin"}` |
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -X utf8 studio.py --open
+~~~
 
-## 复现测试
+## 运行路径
 
-在安装好依赖的虚拟环境中执行以下命令。测试不使用付费密钥。为复现默认检索，请清除可选的嵌入模型环境变量。
+1. studio.py 接收输入。planning.py 在本地用规则规划，在线用 LangChain 的 with_structured_output(Plan) 生成计划。Python 检查公司、财年和支持的指标。
+2. workflow.py 用 StateGraph 并行调用两个 LangChain 工具。financial_lookup 查询 SQL，document_search 检索文档。两路汇合后校验目标集合、金额、日期和来源。
+3. 在线规划遇到部分数据缺失时允许一次带反馈的重新规划，禁止替换公司、年份和指标集合。若仍缺失就在报告列出。主要指标完全缺失或缺少所需解释文档时停止。
+4. research.py 固定生成财务明细，模型只能补充定性草稿。程序检查引用范围、分句和新增数字。核对来源时还要人工检查结论是否真有证据支撑。
+5. LangGraph 在 approval 节点调用 interrupt。重新打开服务后，同一报告可用 Command 恢复。通过或退回都会记入 approvals 表。退回后重新提交会建立新任务。
+6. mcp_server.py 提供只读 stdio 工具。MCP 草稿不写入审批历史，默认只检索内置说明。
 
-```sh
-python -X utf8 -m unittest -v
-python -X utf8 retrieval.py
-python -X utf8 eval_agent.py
-```
+## 数据与隐私
 
-用例包含 MCP 子进程握手及四工具调用、PDF 页码、模拟模型与引用校验、数值篡改、审批和历史追问。12 条指标开发样例上，别名和标签校验将 Top-1 从 8/12 提高至 12/12，另有 4 条空结果检查。eval_agent.py 单独检查 12 条离线规划用例，输出 trace.json。样例参与过规则调整，结果不可外推。真实模型、额度和本地神经嵌入需按各自配置验证。
+- 自带 facts.json 是固定的 SEC 年报样本。覆盖 AAPL、MSFT、NVDA、AMD、TSLA、GOOGL、META、AMZN，指标为营收、净利润、营收同比、毛利率、净利率、研发费用和研发费用率。各公司财年不完全一致。刷新需设置 SEC_USER_AGENT 为应用名和真实联系邮箱。
+- SQL 按快照版本、股票代码、财年、指标精确查询。财报取数和核查仍使用同一数据源，未实现独立数据源对账、历史时点回放或完整的修订财报处理。
+- 本地模式无需 API Key。在线模式可在页面设置 OpenAI、DeepSeek 或 Ollama 和具体模型名。云端也可使用 OPENAI_API_KEY 或 DEEPSEEK_API_KEY 环境变量。模型需支持工具调用。Ollama 仅在选择它时才需要另行安装并准备模型。
+- 放入 knowledge 目录的 PDF、Markdown 或 TXT 在勾选后才会参与研究。每个文件最多 15 MB，总计最多 1500 段。PDF 需要可提取文本。在线模式会把问题、财务记录、选中文档片段发送给所选提供商，可能产生费用。
+- 默认用本地词频向量、BM25、RRF 和短语覆盖率重排。设置 FINSIGHT_EMBED_MODEL 可使用本机 Ollama 的向量模型。运行下列命令可预先建库。文档或模型变化会创建新索引，未变化时复用持久化 Qdrant 和文本清单，每个进程首次使用会重建 BM25。
+- .cache 存放明文文档缓存、财务数据、报告和检查点。移走 knowledge 原文件不会清除已有缓存和历史报告。不要共享这个目录。凭据字段不进入图状态或后台任务，请勿将密钥写入问题或文档。不要给敏感资料开启外部追踪。
+- 可设置 FINSIGHT_PASSWORD 开启本地 HTTP Basic 密码，用户名 research。默认仅绑定本机，单用户共享历史，没有多租户权限隔离。不要将其暴露到公网。
 
-## 基础财报看板与单轮助手
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 knowledge_base.py
+~~~
 
-FinSight 是一款在本机运行的中文财报研究工具。选择公司和财年，或直接问“英伟达和 AMD 近三年毛利率趋势”。接着输入“加入苹果，比较净利率”，图表、明细表和研究助手会使用同一组筛选条件。
+## 可选后台任务
 
-[示例研报](NVDA-AMD.md) · [下载示例 CSV](NVDA-AMD.csv) · [SEC 数据文档](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [DeepSeek 工具调用](https://api-docs.deepseek.com/guides/function_calling)
+双击 start-worker.cmd 另开后台进程。页面默认走同步流式研究，API 客户端可使用持久化任务队列。后台任务不接受浏览器提供的密钥或父报告。云端模型需要在工作进程设置环境变量。
 
-### 轻量模式
+~~~powershell
+$base = 'http://127.0.0.1:8776/api'
+$body = @{question='比较苹果和微软近三年毛利率';symbols=@('AAPL','MSFT');year=2025;metric='margin'} | ConvertTo-Json
+$job = Invoke-RestMethod "$base/jobs" -Method Post -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes($body))
+Invoke-RestMethod "$base/jobs/$($job.id)"
+~~~
 
-如仅需要基础看板，使用 Python 3.10+ 标准库运行以下命令。该入口不含研究室。
+状态为 done 时，在页面研究历史里打开报告进行审批。向 /api/jobs/{id}/cancel 发送空 JSON 对象可取消任务，下一步检查时停止保存结果，已在执行的外部调用可能继续。队列由 SQLite 管理。工作进程中断后租约约 5 分钟过期，最多尝试三次，重新执行可能产生额外模型费用。审批才是按图检查点恢复。
 
-```sh
-python app.py --open
-```
+## 可选基础设施
 
-浏览器访问 http://127.0.0.1:8765 。端口冲突时可运行 `python app.py --port 9000 --open`。按 Ctrl+C 退出。仅供单用户本地使用，请勿直接映射到公网。
+默认 SQLite 加本地 Qdrant 足够运行。compose.yaml 只提供 PostgreSQL 和 Redis，不包含 Web 和工作进程。已安装 Docker 的开发者可在 PowerShell 中执行以下命令。请在同一环境配置下启动 Web 和 worker。
 
-### 试用流程
+~~~powershell
+$env:POSTGRES_PASSWORD = [guid]::NewGuid().ToString('N')
+docker compose up -d
+$env:FINSIGHT_POSTGRES = "postgresql://finsight:$($env:POSTGRES_PASSWORD)@127.0.0.1:55432/finsight"
+$env:FINSIGHT_REDIS = 'redis://127.0.0.1:56379/0'
+.\start.cmd
+~~~
 
-1. 先保留默认财年，点击“英伟达和 AMD 近三年毛利率趋势”。
-2. 输入“加入苹果，比较净利率”。切换财年或指标，查看近五年的走势。悬停数据点可读数。
-3. 点击“核对来源”查看每家公司的原始 10-K 文件。各公司财年不一定对应相同的日历区间。
-4. 下载 CSV 和 Markdown 研报。点击“打印 / PDF”可通过浏览器保存含趋势图的 PDF。导出按当前选择重新计算，不包含聊天记录或模型生成的结论。
+首次创建卷时妥善保存密码，后续连接沿用原值。PostgreSQL 存放财务索引和图检查点。报告、审批与队列仍使用本机 SQLite，Redis 用于唤醒 worker。切换存储前请先完成待审报告，系统不会自动迁移检查点。默认日志只记录任务 ID、节点和累计耗时等运行信息。可按组织策略配置 LangSmith，外部追踪可能包含研究内容。
 
-## 模型配置
+## 验证和限制
 
-默认本地规则模式不需要密钥，支持固定指标、公司、排名、近三年趋势和简报等关键词。对复杂问题可能识别不准，请核对页面选择。
-
-点击页面右上角“本地模式”，选择 **DeepSeek**，填入本人 API Key 和支持工具调用的模型名，点击“应用设置”。默认模型为 `deepseek-flash`，可修改。选择服务后发送问题才会请求模型。
-
-| 服务 | 密钥环境变量（可选） | 连接 |
-| --- | --- | --- |
-| DeepSeek | `DEEPSEEK_API_KEY` | api.deepseek.com |
-| OpenAI | `OPENAI_API_KEY` | api.openai.com |
-| Ollama | 无 | 127.0.0.1:11434，需提前启动并下载支持 tools 的模型 |
-
-也可在启动前配置环境变量。页面填写的密钥保留在当前页面内存中，经本地服务转发，不写入项目文件。云模式会向所选服务发送问题、近期上下文及查询结果，每次成功回答通常需要两次请求，可能产生费用。不要在问题中提供机密资料。切换模型会清空对话。模型调用失败将显示错误，不会以规则结果冒充模型回复。
-
-## 财务口径和复现
-
-内置快照含 AAPL、MSFT、NVDA、AMD、TSLA、GOOGL、META、AMZN，覆盖 FY2019–2025，另含 AAPL、MSFT、NVDA 的 FY2026。共 59 个公司财年。数据取自 SEC EDGAR Company Facts，快照整理日期为 2026-12-23。按财年截止日期所在年份索引，默认展示覆盖最全的最近财年。
-
-- 选取 10-K、FY、美元、时长 340 至 380 天的报表项。按同一申报编号和期间合并，保留报告当年的数据。未纳入后续修订表 10-K/A 或比较栏重述。
-- 营收采用 US GAAP 营收标签，净利润取 NetIncomeLoss。毛利优先取 GrossProfit，缺失时以营收减销售成本计算。标签和申报编号保存在 `facts.json`。
-- 同比为本期营收除以上期营收再减一。毛利率、净利率和研发费用率分别以毛利、净利润和研发费用除以营收。页面金额为亿美元，原数据为美元，CSV 百分比列为百分点数值。未提取的指标以破折号或空值展示。
-- 点击“核对来源”中的“刷新 SEC”可更新单家公司。需按 [SEC 访问规范](https://www.sec.gov/os/accessing-edgar-data)提前将 `SEC_USER_AGENT` 设为包含真实联系邮箱的应用标识。刷新保存在本地 `.cache/`，不会改写版本库快照。
-- 范围限于上述企业和结构化年度指标。没有实时行情、交易执行、财报全文检索或预测功能。模型文字可能有误，使用前请复核原始申报文件。
-
-## 工具与数据流
-
-```text
-浏览器 → /api/ask → 关键词解析或模型选择工具
-                    ↓ 校验公司、指标、财年及工具名
-                rank / trend / report
-                    ↓
-          Python 计算 → 原始结果 + 可选模型解读 → 图表联动
-```
-
-每轮只允许一个白名单工具，不执行模型生成的 Python 或 SQL。模型先返回结构化参数，本地计算数字后再请求文字摘要。模型回复按纯文本渲染。页面不引用外部脚本或字体。
-
-## 测试
-
-```sh
-python -m unittest -v test_finsight test_provider
-```
-
-测试覆盖 10-K 提取、财务公式、缺失值、跨轮选择、工具参数校验、本地 HTTP 接口和模拟 DeepSeek 两轮 HTTP 交互。自动化测试不使用付费服务。真实模型验证可在页面中发送问题，确认返回“模型解读”。`/api/status` 仅返回当前进程已成功完成工具调用和摘要的模型服务名称。
-
-研究演示用途，不构成投资建议。
+双击 verify.cmd 运行依赖检查、单元测试、离线问答评测和 SQL 检索评测。测试使用本地模拟模型和临时报告库。离线实体检测依靠规则，可能漏识别或误判未覆盖公司，请核对报告标题和范围。没有实测云端模型质量、外部 PostgreSQL、Redis、Docker 或真实并发负载。当前版本用于本地研究和开发。
